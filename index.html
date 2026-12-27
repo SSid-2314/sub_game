@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#092247">
+<title>Cash Dash • Mumbai Rush</title>
+<link rel="icon" href="money.webp">
+<link rel="stylesheet" href="game.css">
+<link rel="preload" href="Poppins_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+</head>
+<body data-mode="home">
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff9a3"/><stop offset=".35" stop-color="#ffdf24"/><stop offset="1" stop-color="#ff890b"/></linearGradient>
+<symbol id="cup" viewBox="0 0 48 48"><g stroke="#783010" stroke-width="2.5" stroke-linejoin="round"><path fill="none" stroke="#ffaf09" stroke-width="5" d="M14 10H4Q5 24 17 24M34 10h10Q43 24 31 24"/><path fill="url(#gold)" d="M20 26H28V35L35 39V42H13V39L20 35Z"/><path fill="url(#gold)" d="M10 5H38Q38 29 24 31Q10 29 10 5Z"/><path fill="#ffb125" d="M11 39H37V44H11Z"/></g><path stroke="#fffaca" stroke-width="3" fill="none" d="M13 8H35M15 11L16 17"/><path fill="#d47200" d="m24 11 2.2 4.6 5.1.8-3.7 3.6.9 5-4.5-2.4-4.5 2.4.9-5-3.7-3.6 5.1-.8Z"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 9h4l5-4q1.4-1.1 1.4.8v12.4q0 1.8-1.4.8l-5-4H2Z"/><path d="M16 8q3.5 4 0 8M19 5q6 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 9h4l5-4q1.4-1.1 1.4.8v12.4q0 1.8-1.4.8l-5-4H2Z"/><path d="m16 9 6 6m-6 0 6-6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9H9V4M15 4V9H20M20 15H15V20M9 20V15H4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 4Q4 0 7.5 2L21 10Q24 12 21 14L7.5 22Q4 24 4 20Z"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17v.1"/></symbol>
+<symbol id="hold" viewBox="0 0 24 24"><path stroke-width="5" d="M7.5 5V19M16.5 5V19"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 23Q3 14 3 10a9 9 0 1 1 18 0Q21 14 12 23M12 6a4 4 0 1 0 .01 8A4 4 0 0 0 12 6"/></symbol>
+</defs></svg>
+<main id="stage">
+<canvas aria-label="Three-lane running game. Swipe or use arrow keys to move, jump or slide." id="game"></canvas>
+<div id="home">
+<picture><source media="(max-aspect-ratio: 4/5)" srcset="phone.webp"><img id="cover" alt="" src="cover.webp" fetchpriority="high"></picture>
+<div id="glow"></div>
+<div id="menu">
+<img src="title.webp" alt="Cash Dash" id="logo" fetchpriority="high">
+<div id="actions">
+<button id="start" class="primary"><svg><use href="#play"/></svg><span>PLAY</span></button>
+<button id="how" class="glass"><svg><use href="#help"/></svg>How to play</button>
+</div>
+</div>
+<span id="place"><svg><use href="#pin"/></svg>Marine Drive, Mumbai</span>
+</div>
+<header>
+<div id="scores">
+<div class="stat glass" id="wallet"><img alt="Cash" src="money.webp"><span id="dollars">$0</span></div>
+<div class="stat glass" id="best"><svg><use href="#cup"/></svg><span id="record">0 m</span></div>
+</div>
+<div id="distance" aria-label="Distance">0 m</div>
+<div id="tools">
+<button class="glass round" id="sound" aria-label="Mute sound"><svg><use href="#vol"/></svg></button>
+<button class="glass round" id="fullscreen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+<button class="glass round" id="pause" aria-label="Pause"><svg><use href="#hold"/></svg></button>
+</div>
+</header>
+<div id="tip"></div>
+<div id="speed"></div>
+<div id="overlay" hidden>
+<section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+<button id="close" class="glass round" aria-label="Close"><svg><use href="#cross"/></svg></button>
+<h1 id="heading"></h1>
+<div id="instructions">
+<div class="info"><img src="auto.webp" alt=""><div><strong>Switch lanes</strong><small>Dodge auto-rickshaws</small></div><kbd>←</kbd><kbd>→</kbd></div>
+<div class="info"><canvas id="bIcon" width="128" height="110"></canvas><div><strong>Jump</strong><small>Clear road barriers</small></div><kbd>↑</kbd></div>
+<div class="info"><canvas id="gIcon" width="128" height="110"></canvas><div><strong>Slide</strong><small>Duck under low gates</small></div><kbd>↓</kbd></div>
+<div class="info"><img src="money.webp" alt=""><div><strong>$100 per stack</strong><small>10 stacks unlock a 7s cash magnet</small></div></div>
+<p>Swipe in any direction or use the arrow keys.</p>
+</div>
+<div id="summary">
+<div id="cause"></div>
+<div class="results"><div>Distance<b id="meters"></b></div><div>Cash earned<b id="earned"></b></div></div>
+<div id="badge"></div>
+</div>
+<button class="primary" id="go"><svg><use href="#play"/></svg><span>PLAY</span></button>
+<button id="homeBtn">Main menu</button>
+</section></div>
+</main>
+<script src="game.js"></script>
+</body></html>
