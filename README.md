@@ -4,9 +4,9 @@ This folder contains the complete, editable browser game. Keep all files togethe
 
 ## Publish the game
 
-1. Open [Netlify Drop](https://app.netlify.com/drop) and sign in to manage the deployment.
+<!-- 1. Open [Netlify Drop](https://app.netlify.com/drop) and sign in to manage the deployment.
 2. Drop the original ZIP or the extracted folder containing index.html onto the page.
-3. Open the generated link and try Play on a laptop and phone. Check your host's access settings before sharing. The game has no built-in sign-in screen.
+3. Open the generated link and try Play on a laptop and phone. Check your host's access settings before sharing. The game has no built-in sign-in screen. -->
 
 For another static host, upload the folder contents to the web root. If you use Git, put the extracted files in the repository root, leave the build command blank and choose the repository root as the publish directory. Relative file paths also work under a subdirectory.
 
